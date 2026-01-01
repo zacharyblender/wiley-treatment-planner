@@ -1,46 +1,134 @@
-# Getting Started with Create React App
+# Phoenix Maternal Wiley Treatment Plan Builder
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React application for generating audit-proof treatment plans following the Wiley methodology for perinatal mental health.
 
-## Available Scripts
+## Overview
 
-In the project directory, you can run:
+This application helps PMH-C (Perinatal Mental Health Certified) clinicians create standardized, measurable treatment plans that adhere to the Wiley SMART format. The system maps Perinatal Mood and Anxiety Disorders (PMADs) to pre-written, evidence-based Wiley definitions and goals, ensuring the "Golden Thread" of medical necessity is unbreakable.
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- **Wiley Compliance**: 100% of generated plans follow the Problem → Goal → Objective → Intervention hierarchy
+- **SMART Adherence**: All objectives include placeholders for Frequency, Intensity, and Duration
+- **Quick Customization**: Clinicians spend <2 minutes customizing pre-filled Wiley templates
+- **Perinatal Focus**: Curated library of problems specific to the perinatal period
+- **Copy-to-Clipboard**: Generated plans are formatted for easy EHR integration
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Architecture
 
-### `npm test`
+### Data Structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The application follows a strict hierarchical structure:
 
-### `npm run build`
+```
+Problem
+├── Definitions (Signs & Symptoms)
+├── Long-Term Goals
+│   └── Short-Term Objectives
+│       └── Interventions
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Key Components
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- `WileyBuilder.tsx`: Main workflow component
+- `ObjectiveInput.tsx`: Handles objectives with variable inputs
+- `WileyContext.tsx`: State management using React Context and useReducer
+- `generatePlanOutput.ts`: Utility for formatting treatment plans
+- `perinatal-library.ts`: Static data containing the curated Perinatal Library
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Getting Started
 
-### `npm run eject`
+### Prerequisites
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+- Node.js (v14 or higher)
+- npm or yarn
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Installation
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd wiley-treatment-planner
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+2. Install dependencies:
+```bash
+npm install
+```
 
-## Learn More
+3. Start the development server:
+```bash
+npm start
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The application will be available at `http://localhost:3000`.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Running Tests
+
+To run the unit tests:
+```bash
+npm test
+```
+
+To run tests with coverage:
+```bash
+npm run test:coverage
+```
+
+## Usage
+
+1. **Select Problem**: Choose from the curated Perinatal Library (e.g., "Anxiety - Perinatal", "Depression - Postpartum")
+2. **Verify Definitions**: Select at least 2 behavioral definitions that justify the diagnosis
+3. **Select Long-Term Goal**: Choose a target goal with a date (default: 90 days)
+4. **Select Short-Term Objectives**: Choose 2-3 measurable objectives that ladder up to the goal
+5. **Select Interventions**: Choose corresponding clinician actions
+6. **Copy Plan**: Once all requirements are met, copy the formatted plan to clipboard
+
+## Development
+
+### Adding New Problems
+
+To add new perinatal problems to the library:
+
+1. Edit `src/data/perinatal-library.ts`
+2. Follow the existing structure for Problems, Definitions, Goals, Objectives, and Interventions
+3. Ensure all hierarchical relationships are maintained
+
+### Customizing Objectives
+
+Objectives can include variable placeholders using `{variable}` syntax. When `hasVariable` is true, the UI will render an input field for customization.
+
+## Testing
+
+The application includes unit tests for the core functionality in `src/utils/generatePlanOutput.test.ts`. Tests verify:
+- Proper formatting of treatment plans
+- Variable interpolation
+- Date formatting
+- Error handling
+
+## Deployment
+
+To build the application for production:
+```bash
+npm run build
+```
+
+The optimized build will be available in the `build` directory.
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Make your changes
+4. Add tests if applicable
+5. Commit your changes (`git commit -m 'Add amazing feature'`)
+6. Push to the branch (`git push origin feature/amazing-feature`)
+7. Open a Pull Request
+
+## License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## Support
+
+For support, please open an issue in the GitHub repository.
